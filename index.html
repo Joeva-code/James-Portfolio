@@ -23,8 +23,10 @@
       --shadow-md: 0 12px 32px rgba(11, 19, 43, 0.10);
       --radius: 16px;
     }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Inter', system-ui, sans-serif;
       background: var(--bg);
@@ -33,116 +35,206 @@
       font-size: 16px;
       -webkit-font-smoothing: antialiased;
     }
+
+    /* ===== NAVBAR ===== */
     .navbar {
-      position: sticky; top: 0; z-index: 50;
+      position: sticky;
+      top: 0;
+      z-index: 50;
       background: rgba(11, 19, 43, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255,255,255,0.08);
     }
     .nav-inner {
-      max-width: 1080px; margin: 0 auto; padding: 0.85rem 1.5rem;
-      display: flex; justify-content: space-between; align-items: center;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
     .brand {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800; font-size: 1.05rem; color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #FFFFFF;
     }
     .nav-links { display: flex; gap: 1.5rem; }
     .nav-links a {
-      color: #CBD5E1; text-decoration: none;
-      font-size: 0.9rem; font-weight: 500; transition: color 0.2s;
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
     }
     .nav-links a:hover { color: #5EEAD4; }
+
+    /* ===== BANNER HERO ===== */
     .hero {
-      background:
-        radial-gradient(circle at 15% 20%, rgba(20, 184, 166, 0.25), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.18), transparent 45%),
-        linear-gradient(135deg, #0B132B 0%, #1C2541 55%, #0F3D3E 100%);
+      position: relative;
+      width: 100%;
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 5rem 2rem;
+      overflow: hidden;
       color: #FFFFFF;
-      padding: 4rem 1.5rem 5rem;
     }
-    .hero-grid {
-      max-width: 1040px; margin: 0 auto;
-      display: grid; grid-template-columns: 240px 1fr;
-      gap: 3rem; align-items: center;
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url("profile.jpg");
+      background-size: cover;
+      background-position: center 25%;
+      background-repeat: no-repeat;
+      z-index: 0;
     }
-    .avatar-wrap { display: flex; justify-content: center; }
-    .avatar {
-      width: 220px; height: 220px; border-radius: 50%;
-      object-fit: cover; object-position: center 20%;
-      border: 4px solid rgba(255,255,255,0.92);
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45), 0 0 0 8px rgba(20,184,166,0.15);
+    /* Dark gradient overlay for clear readable text */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(11,19,43,0.94) 0%, rgba(11,19,43,0.78) 45%, rgba(11,19,43,0.35) 100%),
+        linear-gradient(180deg, rgba(11,19,43,0.30) 0%, rgba(11,19,43,0.65) 100%);
+      z-index: 1;
     }
-    .hero-text h1 {
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+    .hero-content h1 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(2rem, 4vw, 2.75rem);
-      font-weight: 800; line-height: 1.15; margin-bottom: 0.75rem;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.45);
     }
     .hero-role {
-      font-size: 1.08rem; color: #99F6E4; font-weight: 600;
-      margin-bottom: 1rem; line-height: 1.55;
+      font-size: 1.15rem;
+      color: #99F6E4;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      line-height: 1.55;
     }
     .hero-desc {
-      color: #E2E8F0; font-size: 1rem;
-      max-width: 620px; margin-bottom: 1.5rem;
+      color: #E2E8F0;
+      font-size: 1.02rem;
+      max-width: 600px;
+      margin-bottom: 1.75rem;
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.75rem; }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.75rem;
+    }
     .badge {
-      background: rgba(255,255,255,0.10);
-      border: 1px solid rgba(255,255,255,0.22);
-      padding: 0.38rem 0.9rem; border-radius: 999px;
-      font-size: 0.82rem; font-weight: 500; color: #F1F5F9;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #F1F5F9;
+      backdrop-filter: blur(6px);
     }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
     .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.85rem 1.45rem; border-radius: 10px;
-      text-decoration: none; font-weight: 600; font-size: 0.95rem;
-      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.45rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.25); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.3); }
     .btn-primary { background: #FFFFFF; color: var(--navy); }
     .btn-teal { background: var(--teal-bright); color: #042F2E; }
     .btn-whatsapp { background: var(--whatsapp); color: #052E16; }
     .btn-ghost {
-      background: rgba(255,255,255,0.08); color: #FFFFFF;
-      border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.10);
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.4);
     }
+
+    /* ===== METRICS ===== */
     .metrics {
-      max-width: 1040px; margin: -2.75rem auto 0;
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.75rem 1rem;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 1rem; box-shadow: var(--shadow-md); position: relative; z-index: 2;
+      max-width: 1040px;
+      margin: -2.75rem auto 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      z-index: 2;
     }
-    .metric { text-align: center; }
+    .metric { text-align: center; padding: 0.25rem; }
     .metric strong {
-      display: block; font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.55rem; font-weight: 800; color: var(--teal);
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--teal);
+      margin-bottom: 0.2rem;
     }
     .metric span { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
-    section { max-width: 1040px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+
+    /* ===== SECTIONS ===== */
+    section {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
     h2 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.75rem; font-weight: 800; color: var(--navy);
-      margin-bottom: 1.25rem; position: relative; display: inline-block;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+      position: relative;
+      display: inline-block;
     }
     h2::after {
-      content: ""; position: absolute; left: 0; bottom: -8px;
-      width: 54px; height: 4px;
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 54px;
+      height: 4px;
       background: linear-gradient(90deg, var(--teal-bright), var(--emerald));
       border-radius: 4px;
     }
     p { color: var(--muted); font-size: 1rem; }
+
+    /* ===== EXPERIENCE CARDS ===== */
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem; margin-top: 1.75rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.75rem;
     }
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 1.75rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
     .card:hover {
       transform: translateY(-4px);
@@ -151,85 +243,154 @@
     }
     .card h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.12rem; font-weight: 700; color: var(--navy);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--navy);
       margin-bottom: 0.25rem;
     }
-    .card .meta { font-size: 0.86rem; color: var(--teal); font-weight: 600; margin-bottom: 0.9rem; }
-    .card ul { padding-left: 1.15rem; color: var(--muted); font-size: 0.94rem; }
+    .card .meta {
+      font-size: 0.86rem;
+      color: var(--teal);
+      font-weight: 600;
+      margin-bottom: 0.9rem;
+    }
+    .card ul {
+      padding-left: 1.15rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
     .card ul li { margin-bottom: 0.45rem; }
+
+    /* ===== SKILLS ===== */
     .skills-group { margin-top: 1.75rem; }
     .skills-group h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.02rem; font-weight: 700; color: var(--navy);
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy);
       margin-bottom: 0.65rem;
     }
-    .skills-list { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.5rem; }
-    .skill-tag {
-      background: #CCFBF1; color: #115E59;
-      padding: 0.45rem 0.9rem; border-radius: 8px;
-      font-size: 0.85rem; font-weight: 600; border: 1px solid #99F6E4;
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
     }
+    .skill-tag {
+      background: #CCFBF1;
+      color: #115E59;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid #99F6E4;
+    }
+
+    /* ===== CONTACT ===== */
     .contact-box {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 2rem;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1.25rem; margin-top: 1.75rem; text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.75rem;
+      text-align: center;
       box-shadow: var(--shadow-sm);
     }
-    .contact-item {
-      display: flex; flex-direction: column; align-items: center; gap: 0.45rem;
-    }
+    .contact-item { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
     .contact-icon {
-      width: 48px; height: 48px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      background: #CCFBF1; color: var(--teal);
-      font-size: 1.25rem; font-weight: 700;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #CCFBF1;
+      color: var(--teal);
+      font-size: 1.25rem;
+      font-weight: 700;
     }
     .contact-item a {
-      color: var(--navy); font-weight: 600; text-decoration: none;
-      word-break: break-all; font-size: 0.94rem;
+      color: var(--navy);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+      font-size: 0.94rem;
     }
     .contact-item a:hover { color: var(--teal); text-decoration: underline; }
     .contact-item span { font-size: 0.82rem; color: var(--muted); font-weight: 500; }
+
+    /* ===== FORM ===== */
     .form-wrap {
-      margin-top: 2rem; background: var(--card);
-      border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 2rem; box-shadow: var(--shadow-sm);
+      margin-top: 2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
     }
     .form-wrap h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      color: var(--navy); margin-bottom: 1rem; font-size: 1.15rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      font-size: 1.15rem;
     }
     form { display: flex; flex-direction: column; gap: 0.9rem; }
     input, textarea {
-      width: 100%; padding: 0.9rem 1rem;
-      border: 1.5px solid #CBD5E1; border-radius: 10px;
-      font-family: inherit; font-size: 0.96rem; color: var(--text);
+      width: 100%;
+      padding: 0.9rem 1rem;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text);
       background: #FFFFFF;
     }
     input:focus, textarea:focus {
-      outline: none; border-color: var(--teal-bright);
+      outline: none;
+      border-color: var(--teal-bright);
       box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.15);
     }
     button[type="submit"] {
       padding: 0.95rem;
       background: linear-gradient(135deg, var(--teal), var(--teal-bright));
-      color: #FFFFFF; border: none; border-radius: 10px;
-      font-weight: 700; font-size: 0.98rem; cursor: pointer;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
     }
     button[type="submit"]:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 24px rgba(15, 118, 110, 0.3);
     }
+
+    /* ===== FOOTER ===== */
     footer {
-      background: var(--navy); color: #CBD5E1;
-      text-align: center; padding: 2.5rem 1.5rem; margin-top: 2.5rem;
+      background: var(--navy);
+      color: #CBD5E1;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      margin-top: 2.5rem;
     }
     footer a { color: #5EEAD4; text-decoration: none; font-weight: 600; }
+
+    /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
-      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 1.75rem; }
-      .hero-desc { margin-left: auto; margin-right: auto; }
-      .badges, .cta-row { justify-content: center; }
+      .hero {
+        min-height: 75vh;
+        padding: 4rem 1.25rem;
+        align-items: flex-end;
+      }
+      .hero-bg { background-position: 65% 20%; }
+      .hero-overlay {
+        background:
+          linear-gradient(180deg, rgba(11,19,43,0.25) 0%, rgba(11,19,43,0.85) 60%, rgba(11,19,43,0.96) 100%);
+      }
       .nav-links { display: none; }
       .metrics { margin-left: 1rem; margin-right: 1rem; }
       section { padding: 2.5rem 1.25rem; }
@@ -239,6 +400,7 @@
 </head>
 <body>
 
+  <!-- NAVBAR -->
   <nav class="navbar">
     <div class="nav-inner">
       <div class="brand">Uduak M. James</div>
@@ -252,35 +414,34 @@
     </div>
   </nav>
 
+  <!-- BANNER HERO -->
   <header class="hero">
-    <div class="hero-grid">
-      <div class="avatar-wrap">
-        <img src="profile.jpeg" alt="Uduak Monday James" class="avatar" />
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1>Uduak Monday James</h1>
+      <p class="hero-role">
+        Urban &amp; Regional Planning | Site Supervision • GIS Mapping &amp; Analysis • M&amp;E &amp; Field Research
+      </p>
+      <p class="hero-desc">
+        B.Tech Urban &amp; Regional Planning graduate with 3+ years of experience supporting construction monitoring, development control, GIS analysis, and large-scale field surveys across government and private consultancy in Nigeria.
+      </p>
+      <div class="badges">
+        <span class="badge">Abuja, FCT</span>
+        <span class="badge">B.Tech (FUT Minna)</span>
+        <span class="badge">AutoCAD • ArcGIS • QGIS</span>
+        <span class="badge">CAPI Surveys (ODK, Kobo, CSPro)</span>
       </div>
-      <div class="hero-text">
-        <h1>Uduak Monday James</h1>
-        <p class="hero-role">
-          Urban &amp; Regional Planning | Site Supervision • GIS Mapping &amp; Analysis • M&amp;E &amp; Field Research
-        </p>
-        <p class="hero-desc">
-          B.Tech Urban &amp; Regional Planning graduate with 3+ years of experience supporting construction monitoring, development control, GIS analysis, and large-scale field surveys across government and private consultancy in Nigeria.
-        </p>
-        <div class="badges">
-          <span class="badge">Abuja, FCT</span>
-          <span class="badge">B.Tech (FUT Minna)</span>
-          <span class="badge">AutoCAD • ArcGIS • QGIS</span>
-          <span class="badge">CAPI Surveys (ODK, Kobo, CSPro)</span>
-        </div>
-        <div class="cta-row">
-          <a href="mailto:jamesuduak1101@gmail.com" class="btn btn-primary">✉ Email Me</a>
-          <a href="https://wa.me/2348141939120?text=Hello%20Uduak%2C%20I%20visited%20your%20portfolio." target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp</a>
-          <a href="UDUAK_JAMES_CV.pdf" download class="btn btn-teal">⬇ Download CV</a>
-          <a href="https://www.linkedin.com/in/uduak-james-547585366" target="_blank" rel="noopener" class="btn btn-ghost">in LinkedIn</a>
-        </div>
+      <div class="cta-row">
+        <a href="mailto:jamesuduak1101@gmail.com" class="btn btn-primary">✉ Email Me</a>
+        <a href="https://wa.me/2348141939120?text=Hello%20Uduak%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" class="btn btn-whatsapp">💬 WhatsApp</a>
+        <a href="UDUAK_JAMES_CV.pdf" download class="btn btn-teal">⬇ Download CV</a>
+        <a href="https://www.linkedin.com/in/uduak-james-547585366" target="_blank" rel="noopener" class="btn btn-ghost">in LinkedIn</a>
       </div>
     </div>
   </header>
 
+  <!-- METRICS -->
   <div class="metrics">
     <div class="metric"><strong>3+ Yrs</strong><span>Planning &amp; Site Experience</span></div>
     <div class="metric"><strong>5+</strong><span>Govt &amp; Consulting Partners</span></div>
@@ -288,6 +449,7 @@
     <div class="metric"><strong>B.Tech</strong><span>FUT Minna (2019–2025)</span></div>
   </div>
 
+  <!-- ABOUT -->
   <section id="about">
     <h2>Professional Summary</h2>
     <p>
@@ -295,10 +457,11 @@
     </p>
     <br />
     <p>
-      Supported the successful delivery of construction and development projects by monitoring site progress, coordinating with contractors and consultants, preparing technical reports, and ensuring compliance with approved drawings, specifications, and planning regulations.
+      Supported the successful delivery of construction and development projects by monitoring site progress, coordinating with contractors and consultants, preparing technical reports, and ensuring compliance with approved drawings, specifications, and planning regulations. Recognized for professionalism, adaptability, attention to detail, and the ability to collaborate effectively with multidisciplinary teams, stakeholders, and supervising professionals.
     </p>
   </section>
 
+  <!-- EXPERIENCE -->
   <section id="experience">
     <h2>Professional Experience</h2>
     <div class="grid">
@@ -306,10 +469,11 @@
         <h3>Technical Assistant</h3>
         <div class="meta">Bovid Planning Firm, Abuja, FCT • Jan 2026 – Jun 2026</div>
         <ul>
-          <li>Coordinated construction activities, routine site inspections, and progress monitoring against approved schedules.</li>
-          <li>Identified construction defects, compliance issues, and operational risks; provided timely recommendations.</li>
+          <li>Coordinated construction activities, routine site inspections, and progress monitoring against approved schedules and specifications.</li>
+          <li>Identified construction defects, compliance issues, and operational risks; provided timely corrective recommendations.</li>
           <li>Served as liaison between consultants, contractors, clients, and regulatory authorities.</li>
-          <li>Prepared inspection reports, technical documentation, site photographs, and progress updates.</li>
+          <li>Prepared inspection reports, technical documentation, site photographs, and progress updates for management decision-making.</li>
+          <li>Supported feasibility assessments, project planning, and regulatory compliance reviews.</li>
         </ul>
       </div>
 
@@ -319,7 +483,8 @@
         <ul>
           <li>Collected quantitative and qualitative data across large-scale surveys covering health facilities, food security, WASH, and community assessments.</li>
           <li>Conducted Health Facility Listing Exercise in Niger State (2024) and served as Electronic Data Manager/Enumerator for the BCU survey with WHO in Abia State (Oct–Nov 2025).</li>
-          <li>Used Survey Solutions, SurveyCTO, KoboCollect, ODK, CSPro, and CS-Entry for electronic data capture and validation.</li>
+          <li>Used Survey Solutions, SurveyCTO, KoboCollect, ODK, CSPro, and CS-Entry for electronic data capture, validation, and real-time submission.</li>
+          <li>Reviewed completed questionnaires and electronic records to identify missing information, inconsistencies, and errors.</li>
         </ul>
       </div>
 
@@ -329,7 +494,8 @@
         <ul>
           <li>Conducted site assessments, monitored ongoing developments, and collected field data for technical evaluations.</li>
           <li>Prepared site inspection reports, spatial analyses, and planning documentation.</li>
-          <li>Implemented KoboCollect and ODK digital data collection tools.</li>
+          <li>Implemented KoboCollect and ODK digital data collection tools for construction and planning projects.</li>
+          <li>Coordinated field activities, stakeholder engagements, and technical documentation within project timelines.</li>
         </ul>
       </div>
 
@@ -337,16 +503,18 @@
         <h3>SIWES Intern</h3>
         <div class="meta">Department of Development Control, FCDA, Abuja • Jun 2024 – Nov 2024</div>
         <ul>
-          <li>Participated in routine construction site inspections and identified deviations from approved building plans.</li>
-          <li>Followed up building plan approval files and maintained planning documentation within FCDA systems.</li>
+          <li>Participated in routine construction site inspections and identified deviations from approved building plans and planning regulations.</li>
+          <li>Followed up building plan approval files and maintained accurate planning documentation within FCDA systems.</li>
           <li>Digitized approved layouts and development plans using AutoCAD and GIS applications.</li>
         </ul>
       </div>
     </div>
   </section>
 
+  <!-- SKILLS -->
   <section id="skills">
     <h2>Technical Skills &amp; Tools</h2>
+
     <div class="skills-group">
       <h3>Construction &amp; Site Supervision</h3>
       <div class="skills-list">
@@ -355,19 +523,22 @@
         <span class="skill-tag">LULC Analysis</span>
         <span class="skill-tag">AutoCAD Drafting</span>
         <span class="skill-tag">Quality Control</span>
+        <span class="skill-tag">Project Coordination</span>
         <span class="skill-tag">Development Control</span>
         <span class="skill-tag">Building Plan Review</span>
+        <span class="skill-tag">Health &amp; Safety Compliance</span>
       </div>
 
       <h3>Monitoring &amp; Evaluation</h3>
       <div class="skills-list">
         <span class="skill-tag">Field Data Collection</span>
-        <span class="skill-tag">Household Surveys</span>
+        <span class="skill-tag">Household &amp; Community Surveys</span>
         <span class="skill-tag">KII &amp; FGD</span>
         <span class="skill-tag">GPS Geotagging</span>
         <span class="skill-tag">Data Quality Assurance</span>
         <span class="skill-tag">GIS &amp; Spatial Mapping</span>
-        <span class="skill-tag">SPSS</span>
+        <span class="skill-tag">SPSS &amp; Statistical Analysis</span>
+        <span class="skill-tag">Research Ethics &amp; Safeguarding</span>
       </div>
 
       <h3>Software &amp; Platforms</h3>
@@ -388,6 +559,7 @@
     </div>
   </section>
 
+  <!-- EDUCATION -->
   <section id="education">
     <h2>Education, Certifications &amp; Leadership</h2>
     <div class="grid">
@@ -407,6 +579,7 @@
           <li>ISO 14001:2015 Environmental Management Awareness — 2025</li>
           <li>Advanced Geographic Information Systems (GIS) — 2023</li>
           <li>International Executive Diploma in Disaster Management — 2023</li>
+          <li>Digital Skills &amp; International Volunteering Training — 2023</li>
         </ul>
       </div>
       <div class="card">
@@ -416,11 +589,13 @@
           <li>Welfare Director, URPSAN — FUTMINNA Chapter (2023)</li>
           <li>Team Lead, GIS Flood Risk Assessment Mapping Project, Minna (2024)</li>
           <li>Resilient Cities &amp; Communities Conference (2025)</li>
+          <li>International Conference on Urban Planning &amp; Sustainable Development (2022)</li>
         </ul>
       </div>
     </div>
   </section>
 
+  <!-- CONTACT -->
   <section id="contact">
     <h2>Contact Me</h2>
     <div class="contact-box">
@@ -446,6 +621,7 @@
       </div>
     </div>
 
+    <!-- CONTACT FORM -->
     <div class="form-wrap">
       <h3>Send a Direct Message</h3>
       <form action="https://formspree.io/f/xxxxxxxx" method="POST">
